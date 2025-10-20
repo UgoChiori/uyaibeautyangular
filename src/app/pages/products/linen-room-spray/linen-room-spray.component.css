@@ -1,0 +1,82 @@
+.sprays-page {
+  text-align: center;
+  padding: 4rem 2rem;
+  background-color: #fdfcf9;
+}
+
+.page-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.product-card {
+  background: #f8f6f3;
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 300px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.product-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.scent {
+  color: #a67c52;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.story {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  color: #555;
+}
+
+.price {
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  background-color: #a67c52;
+  border: none;
+  border-radius: 20px;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #8b643d;
+}

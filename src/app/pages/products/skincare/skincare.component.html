@@ -1,0 +1,22 @@
+<section class="skincare-section">
+  <h1 class="skincare-title">Skincare Collection</h1>
+  <p class="skincare-subtitle">
+    Gentle, nourishing, and crafted with care — discover skincare that feels as good as it looks.
+  </p>
+
+  <div class="skincare-list">
+    <div *ngFor="let product of skincareProducts" class="skincare-card">
+      <img
+        [src]="product.image"
+        alt="{{ product.name }}"
+        class="skincare-image"
+      />
+      <h3 class="skincare-name">{{ product.name }}</h3>
+      <p class="skincare-meaning">{{ product.meaning }}</p>
+      <p class="skincare-story">{{ product.story }}</p>
+      <button (click)="addToCart(product)" class="add-to-cart-btn">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+
+<header class="navbar">
+  <div class="logo">U|YAI.</div>
+
+   <div class="menu-toggle" (click)="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <nav [class.active]="isMenuOpen" class="nav-links">
+    <a routerLink="/"(click)="closeMenu()" routerLinkActive="active">Home</a>
+    <a routerLink="/about" (click)="closeMenu()" routerLinkActive="active">About</a>
+      <li class="dropdown" (mouseenter)="showDropdown = true" (mouseleave)="showDropdown = false">
+      <a routerLink="/products" (click)="closeMenu()" routerLinkActive="active" class="dropdown-toggle">Products ▾</a>
+      <ul class="dropdown-menu" [class.show]="showDropdown">
+        <li><a routerLink="/products/candles" routerLinkActive="active">Candles</a></li>
+        <li><a routerLink="/products/diffusers" routerLinkActive="active">Diffusers</a></li>
+        <li><a routerLink="/products/resin-gypsum" routerLinkActive="active">Resin & Gypsum Art</a></li>
+        <li><a routerLink="/products/linen-room-spray" routerLinkActive="active">Linen & Room Spray</a></li>
+        <li><a routerLink="/products/skincare" routerLinkActive="active">Skincare</a></li>
+      </ul>
+    </li>
+    <!-- <a routerLink="/products" (click)="closeMenu()" routerLinkActive="active">Products</a> -->
+    <a routerLink="/contact" (click)="closeMenu()" routerLinkActive="active">Contact</a>
+  </nav>
+</header>

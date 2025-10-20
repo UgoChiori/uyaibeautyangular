@@ -1,0 +1,16 @@
+<section class="product-line">
+  <h1 class="title">Resin & Gypsum Art</h1>
+  <p class="subtitle">Handcrafted decor pieces that blend art and emotion.</p>
+
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let art of artworks">
+      <img [src]="art.image" [alt]="art.name" />
+      <h2>{{ art.name }}</h2>
+      <p>{{ art.story }}</p>
+      <p class="product-price">{{ art.price | currency : "NGN" }}</p>
+      <button class="add-to-cart-button" (click)="addToCart(art)">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+</section>

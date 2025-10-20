@@ -1,0 +1,19 @@
+<section class="diffuser-products">
+  <h1 class="title">Our Diffusers</h1>
+  <p class="subtitle">Soft, soulful scents inspired by Efik Beauty</p>
+
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let diffuser of diffusers">
+      <img [src]="diffuser.image" [alt]="diffuser.name" class="product-image" />
+      <h2 class="product-name">{{ diffuser.name }}</h2>
+      <!-- <p class="product-description">{{ diffuser.description }}</p> -->
+      <p class="scent"><strong>Scent:</strong> {{ diffuser.scent }}</p>
+      <p class="story">{{ diffuser.story }}</p>
+
+      <p class="product-price">{{ diffuser.price | currency : "NGN" }}</p>
+      <button class="add-to-cart-button" (click)="addToCart(diffuser)">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+</section>
