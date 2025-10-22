@@ -9,6 +9,7 @@ import { LinenRoomSprayComponent } from './pages/products/linen-room-spray/linen
 import { ResinGypsumComponent } from './pages/products/resin-gypsum/resin-gypsum.component';
 import { SkincareComponent } from './pages/products/skincare/skincare.component';
 import { NgModule } from '@angular/core';
+import { CartComponent } from '../components/cart/cart.component';
 
 export const routes: Routes = [
     {path: '', component: HomeComponent},
@@ -21,7 +22,12 @@ export const routes: Routes = [
   { path: 'products/linen-room-spray', component: LinenRoomSprayComponent },
   { path: 'products/skincare', component: SkincareComponent },
     { path: 'contact', component: ContactComponent },
-    { path: '**', redirectTo: '' }
+    { path: '**', redirectTo: '' },
+    {
+  path: 'cart',
+  component: CartComponent
+}
+
 ];
 
 @NgModule({

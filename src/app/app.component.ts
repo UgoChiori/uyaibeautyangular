@@ -11,7 +11,7 @@ import { FooterComponent } from "../components/footer/footer.component";
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'U|YAI. Beauty in Every Shade. Wellness Products in Lagos, Nigeria';
+  title = 'UYAI. Beauty in Every Shade. Wellness Products in Lagos, Nigeria';
   isMenuOpen = false;
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;

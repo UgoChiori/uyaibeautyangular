@@ -22,5 +22,10 @@
     </li>
     <!-- <a routerLink="/products" (click)="closeMenu()" routerLinkActive="active">Products</a> -->
     <a routerLink="/contact" (click)="closeMenu()" routerLinkActive="active">Contact</a>
+ <div class="cart-icon" (click)="goToCart()">
+      🛒 <span class="cart-count">{{ cartCount }}</span>
+    </div>
   </nav>
 </header>
+
+

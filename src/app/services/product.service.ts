@@ -9,6 +9,7 @@ export interface Product {
   image: string;
   price?: string;
   currency?: string;
+  
 }
 
 @Injectable({
@@ -123,7 +124,7 @@ export class ProductService {
       image: '/images/oceancalm.png',
       scent: '',
       meaning: '',
-      price: '24.99',
+      price: '89,999',
       currency: 'NGN',
     },
     {
@@ -133,7 +134,7 @@ export class ProductService {
       image: '/images/rockymount.png',
       scent: '',
       meaning: '',
-      price: '24.99',
+      price: '124,999',
       currency: 'NGN',
     },
     {
@@ -142,9 +143,36 @@ export class ProductService {
       image: '/images/woman.png',
       scent: '',
       meaning: '',
-      price: '24.99',
+      price: '149,999',
       currency: 'NGN',
     },
+    {
+      name: 'Vintage Blue',
+      story: ' A handcrafted resin art piece inspired by tranquil waters.',
+      image: '/images/vintageblue.png',
+      scent: '.',
+      meaning: 'Tranquility / Serenity',
+      price: '119,999',
+      currency: 'NGN',
+    },
+  {
+    name: 'Sunset Glow',
+    story: 'A handcrafted resin art piece inspired by tranquil waters.',
+      image: '/images/sunsetglow.png',
+      scent: '',
+      meaning: '',
+      price: '99,999',
+      currency: 'NGN',
+    },
+    {
+      name: 'Forest Whisper',
+      story: 'A handcrafted resin art piece inspired by tranquil waters.',
+      image: '/images/forestwhisper.png',
+      scent: '',
+      meaning: '',
+      price: '124,999',
+      currency: 'NGN',
+    }
   ];
   private skincareProducts: Product[] = [
     {
@@ -169,6 +197,62 @@ export class ProductService {
       story: 'A nightly ritual of repair — soft dreams in a jar.',
       image: '/images/velvetnight.png',
     },
+    {
+      name: 'Fresh Start Cleanser',
+      meaning: 'Purity / Freshness',
+      scent: 'Green tea and mint',
+      story: 'A refreshing cleanse to start your day anew.',
+      image: '/images/freshstart.png',
+    },
+    {
+      name: 'Hydra Boost Toner',
+      meaning: 'Balance / Hydration',
+      scent: 'Rose water and chamomile',
+      story: 'A balancing act for hydrated, radiant skin.',
+      image: '/images/hydraboost.png',
+    },
+    {
+      name: 'Silk Touch Exfoliator',
+      meaning: 'Smoothness / Renewal',
+      scent: 'Jojoba beads and citrus',
+      story: 'Gentle exfoliation for silky, renewed skin.',
+      image: '/images/silktouch.png',
+    },
+    {
+      name: 'Gentle Glow Exfoliator',
+      meaning: 'Radiance / Renewal',
+      scent: 'Coconut and vanilla',
+      story: 'A gentle scrub that reveals your skin’s natural glow.',
+      image: '/images/gentleglow.png',
+    },  
+    {
+      name: 'Soothing Aloe Gel',
+      meaning: 'Calm / Hydration',
+      scent: 'Fresh aloe and cucumber',
+      story: 'Cooling relief for irritated or sun-exposed skin.',
+      image: '/images/soothingaloe.png',
+    },
+    {
+      name: 'Nourishing Lip Balm',
+      meaning: 'Protection / Softness',
+      scent: 'Beeswax and shea butter',
+      story: 'A protective balm that keeps lips soft and hydrated.',
+      image: '/images/nourishinglipbalm.png',
+    },
+    {
+      name: '',
+      meaning: '',
+      scent: '',
+      story: '',
+      image: '',
+    },
+    {
+      name: '',
+      meaning: '',
+      scent: '',
+      story: '',
+      image: '',
+    }
   ];
   private aromatherapy: Product[] = [
     {
@@ -186,6 +270,42 @@ export class ProductService {
       story:
         'Crisp and revitalizing — the scent of citrus in a gentle breeze under the warm sun.',
       image: '/images/purelinen.png', price: '14.99', currency: 'NGN',  
+    },
+    {
+      name: 'Lavender Breeze',
+      meaning: '',
+      scent: 'Lavender, chamomile, and bergamot.',
+      story:
+        'Calming and soothing — a gentle breeze carrying the scent of a blooming lavender field at dusk.',
+      image: '/images/lavenderbreeze.png', price: '14.99', currency: 'NGN',
+    },
+    {
+      name: 'Citrus Fresh',
+      meaning: '',
+      scent: 'Zesty orange, lemon verbena, and a touch of mint.',
+      story: '',
+      image: '/images/citrusfresh.png', price: '14.99', currency: 'NGN',
+    },
+    {name: 'Eucalyptus Calm',
+      meaning: '',
+      scent: 'Eucalyptus, mint, and a hint of pine.',
+      story:
+        'Refreshing and invigorating — the crisp scent of eucalyptus leaves in a cool forest breeze.',
+      image: '/images/eucalyptuscalm.png', price: '14.99', currency: 'NGN',
+    },
+    {name: 'Rose Garden',
+      meaning: '',
+      scent: 'Fresh rose petals, geranium, and a touch of vanilla.',
+      story:
+        'Romantic and uplifting — the scent of a blooming rose garden on a sunny spring day.',
+      image: '/images/rosegarden.png', price: '14.99', currency: 'NGN',
+    },
+    {name: 'Ocean Breeze',
+      meaning: '',
+      scent: 'Sea salt, driftwood, and a hint of citrus.',
+      story:
+        'Cool and refreshing — the invigorating scent of ocean air and sun-kissed shores.',
+      image: '/images/oceanbreeze.png', price: '14.99', currency: 'NGN',
     },
   ];
 
