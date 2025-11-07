@@ -42,6 +42,6 @@ export class CandlesComponent implements OnInit {
 
   addToCart(candle: Product) {
     console.log('Adding to cart:', candle);
-    
+    this.ps.addToCart(candle);
   }
 }

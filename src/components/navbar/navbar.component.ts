@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from "@angular/router";
-import { CartService } from '../../app/services/cart.service';
 import { CommonModule } from '@angular/common';
+import { ProductService } from '../../app/services/product.service';
 
 @Component({
   selector: 'app-navbar',
@@ -18,14 +18,14 @@ export class NavbarComponent implements OnInit {
   cartItems: any[] = [];
   isCartOpen: boolean = false;
 
-  constructor(public cartService: CartService, private router: Router) {}
+  constructor(private productService: ProductService, private router: Router) {}
 
   ngOnInit(): void {
 
-    this.cartService.cart$.subscribe((items: any[]) => {
+    this.productService.cart$.subscribe((items: any[]) => {
       this.cartItems = items;
-      this.cartCount = this.cartService.getItemCount();
-      this.cartTotal = Number(this.cartService.getTotal());
+      this.cartCount = this.productService.getItemCount();
+      this.cartTotal = Number(this.productService.getTotal());
     });
   }
 
@@ -43,7 +43,7 @@ export class NavbarComponent implements OnInit {
   }
 
   removeItem(productId: number): void {
-    this.cartService.removeFromCart(productId);
+    this.productService.removeFromCart(productId);
   }
 
   goToCart(): void {

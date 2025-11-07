@@ -18,7 +18,8 @@ export class SkincareComponent implements OnInit {
     this.skincareProducts = this.ps.getSkinCare();
   }
 
-  addToCart(product: Product) {
-    console.log('Added to cart:', product);
+  addToCart(skincareProducts: Product) {
+    console.log('Added to cart:', skincareProducts);
+    this.ps.addToCart(skincareProducts);
   }
 }

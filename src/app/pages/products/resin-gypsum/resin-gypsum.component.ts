@@ -40,5 +40,6 @@ export class ResinGypsumComponent implements OnInit {
   addToCart(artworks: Product) {
 
     console.log('Adding to cart:', artworks);
+     this.ps.addToCart(artworks);
   }
 }

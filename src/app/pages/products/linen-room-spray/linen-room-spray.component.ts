@@ -20,5 +20,6 @@ export class LinenRoomSprayComponent implements OnInit {
 
   addToCart(product: Product) {
     console.log('Added to cart:', product.name);
+    this.ps.addToCart(product);
   }
 }

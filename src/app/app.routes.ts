@@ -12,27 +12,22 @@ import { NgModule } from '@angular/core';
 import { CartComponent } from '../components/cart/cart.component';
 
 export const routes: Routes = [
-    {path: '', component: HomeComponent},
-    { path: 'home', component: HomeComponent },
-    { path: 'about', component: AboutComponent },
-    { path: 'products', component: ProductsComponent },
-    { path: 'products/candles', component: CandlesComponent },
+  { path: '', component: HomeComponent },
+  { path: 'home', component: HomeComponent },
+  { path: 'about', component: AboutComponent },
+  { path: 'products', component: ProductsComponent },
+  { path: 'products/candles', component: CandlesComponent },
   { path: 'products/diffusers', component: DiffusersComponent },
   { path: 'products/resin-gypsum', component: ResinGypsumComponent },
   { path: 'products/linen-room-spray', component: LinenRoomSprayComponent },
   { path: 'products/skincare', component: SkincareComponent },
-    { path: 'contact', component: ContactComponent },
-    { path: '**', redirectTo: '' },
-    {
-  path: 'cart',
-  component: CartComponent
-}
-
+  { path: 'contact', component: ContactComponent },
+  { path: 'cart', component: CartComponent },
+  { path: '**', redirectTo: '' },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class AppRoutingModule {}
-

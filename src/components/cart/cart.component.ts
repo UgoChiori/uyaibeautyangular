@@ -1,62 +1,35 @@
-// import { Component, OnInit, Inject } from '@angular/core';
-// import { CartService } from '../../app/services/cart.service';
-// import { Product } from '../../app/services/product.service';
-// import { NgFor, NgIf } from '@angular/common';
-// @Component({
-//   selector: 'app-cart',
-//   imports: [NgFor, NgIf],
-//   templateUrl: './cart.component.html',
-//   styleUrls: ['./cart.component.css']
-// })
-// export class CartComponent implements OnInit {
-//   items: Product[] = [];
-
-//   constructor(@Inject(CartService) public cartService: CartService) {}
-
-//   ngOnInit() {
-//     this.items = this.cartService.getCart();
-//   }
-
-//   removeItem(product: Product) {
-//     this.cartService.removeFromCart(product);
-//     this.items = this.cartService.getCart();
-//   }
-
-//   clearCart() {
-//     this.cartService.clearCart();
-//     this.items = [];
-//   }
-// }
 import { Component, OnInit } from '@angular/core';
-import { CartService } from '../../app/services/cart.service';
-import { Product } from '../../app/services/product.service';
 import { NgIf, NgFor } from '@angular/common';
+import { ProductService, Product } from '../../app/services/product.service';
 
 @Component({
   selector: 'app-cart',
+  standalone: true,
   imports: [NgIf, NgFor],
   templateUrl: './cart.component.html',
-  styleUrls: ['./cart.component.css']
+  styleUrls: ['./cart.component.css'],
 })
 export class CartComponent implements OnInit {
   items: Product[] = [];
+  total = 0;
 
-  constructor(private cartService: CartService) {}
+  constructor(private ps: ProductService) {}
 
- ngOnInit() {
-  this.cartService.cart$.subscribe(items => {
-    this.items = items;
-  });
-}
+  ngOnInit() {
+    this.ps.cart$.subscribe((items) => {
+      this.items = items;
+      this.total = this.ps.getTotal();
+    });
+  }
 
-
-  removeItem(product: any) {
-    this.cartService.removeFromCart(product);
-    this.items = this.cartService.getCart();
+  removeItem(product: Product) {
+    const index = this.items.indexOf(product);
+    if (index > -1) {
+      this.ps.removeFromCart(index);
+    }
   }
 
   clearCart() {
-    this.cartService.clearCart();
-    this.items = [];
+    this.ps.clearCart();
   }
 }

@@ -1,5 +1,6 @@
 // src/app/services/product.service.ts
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 
 export interface Product {
   name: string;
@@ -9,13 +10,16 @@ export interface Product {
   image: string;
   price?: string;
   currency?: string;
-  
 }
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProductService {
+  private cart: Product[] = [];
+  private cartSubject = new BehaviorSubject<Product[]>([]);
+  cart$ = this.cartSubject.asObservable();
+
   private candles: Product[] = [
     {
       name: 'Arit',
@@ -24,7 +28,7 @@ export class ProductService {
       story:
         'Gentle warmth that fills a room quietly — the calm kindness that lingers long after.',
       image: '/images/aritcandle.jpeg',
-      price: '24.99',
+      price: '24000',
       currency: 'NGN',
     },
     {
@@ -34,7 +38,7 @@ export class ProductService {
       story:
         'A golden blend that feels like sunlight — a scent that reminds you, life is a gift.',
       image: '/images/emanacandle.jpeg',
-      price: '24.99',
+      price: '24000',
       currency: 'NGN',
     },
     {
@@ -44,7 +48,7 @@ export class ProductService {
       story:
         'Slow breaths, steady peace — fragrance that teaches the art of stillness.',
       image: '/images/adiahacandle.jpeg',
-      price: '24.99',
+      price: '30000',
       currency: 'NGN',
     },
     {
@@ -155,9 +159,9 @@ export class ProductService {
       price: '119,999',
       currency: 'NGN',
     },
-  {
-    name: 'Sunset Glow',
-    story: 'A handcrafted resin art piece inspired by tranquil waters.',
+    {
+      name: 'Sunset Glow',
+      story: 'A handcrafted resin art piece inspired by tranquil waters.',
       image: '/images/sunsetglow.png',
       scent: '',
       meaning: '',
@@ -172,7 +176,7 @@ export class ProductService {
       meaning: '',
       price: '124,999',
       currency: 'NGN',
-    }
+    },
   ];
   private skincareProducts: Product[] = [
     {
@@ -224,7 +228,7 @@ export class ProductService {
       scent: 'Coconut and vanilla',
       story: 'A gentle scrub that reveals your skin’s natural glow.',
       image: '/images/gentleglow.png',
-    },  
+    },
     {
       name: 'Soothing Aloe Gel',
       meaning: 'Calm / Hydration',
@@ -252,7 +256,7 @@ export class ProductService {
       scent: '',
       story: '',
       image: '',
-    }
+    },
   ];
   private aromatherapy: Product[] = [
     {
@@ -261,15 +265,19 @@ export class ProductService {
       scent: 'White musk, cotton blossom, and soft sandalwood.',
       story:
         'Light and airy — the freshness of clean sheets drifting through open windows on a quiet morning.',
-      image: '/images/cloudmist.png', price: '14.99', currency: 'NGN',  
-  
+      image: '/images/cloudmist.png',
+      price: '14.99',
+      currency: 'NGN',
     },
-    {name: 'Pure Linen',
+    {
+      name: 'Pure Linen',
       meaning: '',
       scent: 'Fresh lime, green tea, and a hint of jasmine.',
       story:
         'Crisp and revitalizing — the scent of citrus in a gentle breeze under the warm sun.',
-      image: '/images/purelinen.png', price: '14.99', currency: 'NGN',  
+      image: '/images/purelinen.png',
+      price: '14.99',
+      currency: 'NGN',
     },
     {
       name: 'Lavender Breeze',
@@ -277,35 +285,48 @@ export class ProductService {
       scent: 'Lavender, chamomile, and bergamot.',
       story:
         'Calming and soothing — a gentle breeze carrying the scent of a blooming lavender field at dusk.',
-      image: '/images/lavenderbreeze.png', price: '14.99', currency: 'NGN',
+      image: '/images/lavenderbreeze.png',
+      price: '14.99',
+      currency: 'NGN',
     },
     {
       name: 'Citrus Fresh',
       meaning: '',
       scent: 'Zesty orange, lemon verbena, and a touch of mint.',
       story: '',
-      image: '/images/citrusfresh.png', price: '14.99', currency: 'NGN',
+      image: '/images/citrusfresh.png',
+      price: '14.99',
+      currency: 'NGN',
     },
-    {name: 'Eucalyptus Calm',
+    {
+      name: 'Eucalyptus Calm',
       meaning: '',
       scent: 'Eucalyptus, mint, and a hint of pine.',
       story:
         'Refreshing and invigorating — the crisp scent of eucalyptus leaves in a cool forest breeze.',
-      image: '/images/eucalyptuscalm.png', price: '14.99', currency: 'NGN',
+      image: '/images/eucalyptuscalm.png',
+      price: '14.99',
+      currency: 'NGN',
     },
-    {name: 'Rose Garden',
+    {
+      name: 'Rose Garden',
       meaning: '',
       scent: 'Fresh rose petals, geranium, and a touch of vanilla.',
       story:
         'Romantic and uplifting — the scent of a blooming rose garden on a sunny spring day.',
-      image: '/images/rosegarden.png', price: '14.99', currency: 'NGN',
+      image: '/images/rosegarden.png',
+      price: '14.99',
+      currency: 'NGN',
     },
-    {name: 'Ocean Breeze',
+    {
+      name: 'Ocean Breeze',
       meaning: '',
       scent: 'Sea salt, driftwood, and a hint of citrus.',
       story:
         'Cool and refreshing — the invigorating scent of ocean air and sun-kissed shores.',
-      image: '/images/oceanbreeze.png', price: '14.99', currency: 'NGN',
+      image: '/images/oceanbreeze.png',
+      price: '14.99',
+      currency: 'NGN',
     },
   ];
 
@@ -323,5 +344,56 @@ export class ProductService {
   }
   getSkinCare() {
     return this.skincareProducts;
+  }
+
+  addToCart(product: Product) {
+    console.log('Product added to cart:', product);
+    this.cart.push(product);
+    this.saveCart();
+    this.cartSubject.next([...this.cart]);
+  }
+
+  removeFromCart(productId: number) {
+    this.cart = this.cart.filter((_, index) => index !== productId);
+    this.saveCart();
+    this.cartSubject.next([...this.cart]);
+  }
+
+  getCartItems(): Product[] {
+    return this.cart;
+  }
+
+  getItemCount(): number {
+    return this.cart.length;
+  }
+
+  getTotal(): number {
+    return this.cart.reduce(
+      (total, product) =>
+        total + (product.price ? parseFloat(product.price) : 0),
+      0
+    );
+  }
+
+  private saveCart() {
+    localStorage.setItem('cart', JSON.stringify(this.cart));
+  }
+
+  private loadCart() {
+    const cartData = localStorage.getItem('cart');
+    if (cartData) {
+      this.cart = JSON.parse(cartData);
+      this.cartSubject.next([...this.cart]);
+    }
+  }
+
+  clearCart() {
+    this.cart = [];
+    localStorage.removeItem('cart');
+    this.cartSubject.next([]);
+  }
+
+  constructor() {
+    this.loadCart();
   }
 }

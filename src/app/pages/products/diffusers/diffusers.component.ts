@@ -25,5 +25,6 @@ export class DiffusersComponent implements OnInit {
 
   addToCart(diffuser: Product) {
     console.log('Adding to cart:', diffuser);
+    this.ps.addToCart(diffuser);
   }
 }

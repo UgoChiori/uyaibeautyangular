@@ -20,11 +20,10 @@
         <li><a routerLink="/products/skincare" routerLinkActive="active">Skincare</a></li>
       </ul>
     </li>
-    <!-- <a routerLink="/products" (click)="closeMenu()" routerLinkActive="active">Products</a> -->
-    <a routerLink="/contact" (click)="closeMenu()" routerLinkActive="active">Contact</a>
- <div class="cart-icon" (click)="goToCart()">
-      🛒 <span class="cart-count">{{ cartCount }}</span>
-    </div>
+     <a routerLink="/contact" (click)="closeMenu()" routerLinkActive="active">Contact</a>
+ <a class="cart-icon" routerLink="/cart" (click)="closeMenu()">
+      🛒 <span class="cart-count">{{ cartCount }} </span>
+    </a>
   </nav>
 </header>
 

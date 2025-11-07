@@ -1,44 +1,3 @@
-// import { Injectable } from '@angular/core';
-// import { BehaviorSubject } from 'rxjs';
-// import { Product } from './product.service';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class CartService {
-//   private cartItems: Product[] = [];
-//   private cartCount = new BehaviorSubject<number>(0);
-
-//   cartCount$ = this.cartCount.asObservable();
-
-//   getCart() {
-//     return this.cartItems;
-//   }
-
-//   addToCart(product: Product) {
-//     this.cartItems.push(product);
-//     this.cartCount.next(this.cartItems.length);
-//   }
-
-//   removeFromCart(product: Product) {
-//     this.cartItems = this.cartItems.filter(p => p !== product);
-//     this.cartCount.next(this.cartItems.length);
-//   }
-
-//   clearCart() {
-//     this.cartItems = [];
-//     this.cartCount.next(0);
-//   }
-
-//   getItemCount(): number {
-//     return this.cartItems.length;
-//   }
-
-//   getTotal(): string {
-//     const total = this.cartItems.reduce((total, item) => total + (typeof item.price === 'number' ? item.price : Number(item.price) || 0), 0);
-//     return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(total);
-//   }
-// }
 
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
@@ -47,6 +6,9 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root'
 })
 export class CartService {
+  getItems() {
+    throw new Error('Method not implemented.');
+  }
 getCart(): any[] {
   return [...this.cartItems];
 }
